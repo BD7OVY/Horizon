@@ -2,9 +2,9 @@ name: Daily Horizon Summary
 
 on:
   schedule:
-    # GitHub 定时任务用 UTC。23:00 UTC ≈ 北京时间次日 07:00
-    # 官方模板故意设早一点，用来抵消 GitHub 队列延迟
-    - cron: '0 23 * * *'
+    # GitHub 定时任务用 UTC。20:00 UTC = 北京时间次日 04:00（凌晨 4 点自动跑）
+    # GitHub 队列偶有延迟，实际触发可能晚几分钟到十几分钟
+    - cron: '0 20 * * *'
   workflow_dispatch:      # 允许在 Actions 页面手动点一次测试
 
 jobs:
