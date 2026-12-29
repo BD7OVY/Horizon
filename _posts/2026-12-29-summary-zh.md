@@ -10,65 +10,63 @@ lang: "zh"
 
 ---
 
-**芯片与算力雷达**
-1. [Lam Research 发布 Bond IQ 框架量化混合键合铜晶粒混合](#item-silicon-gpu-1) ⭐️ 8.0/10
-
 **AI 创作者雷达**
-1. [DeepSeek 工程师思维与本地运行实测](#item-ai-creator-1) ⭐️ 7.0/10
-2. [Time to DeClaude](#item-ai-creator-2) ⭐️ 7.0/10
-
----
-
-## 芯片与算力雷达
-
-<a id="item-silicon-gpu-1"></a>
-### [Lam Research 发布 Bond IQ 框架量化混合键合铜晶粒混合](https://semiengineering.com/quantifying-copper-grain-intermixing-for-hybrid-bonding-using-image-based-metrology-lam-research/) ⭐️ 8.0/10
-
-Lam Research 研究人员发布技术论文，提出 Bond IQ 自动化图像测量框架，用于量化 210°C、2 小时热压条件下三种铜微观结构（粗晶 CG、锁定细晶 FG-L、热动态细晶 FG-TD）的混合键合界面演变。Bond IQ 提取桥接界面比例 BIF、界面空洞负载 IVL 和归一化晶粒穿透深度 GPD 三个指标，为铜微观结构和工艺条件的客观对比提供量化依据。
-
-rss · SemiEngineering · 12月28日 22:22
-
-**「技术细节」** Bond IQ 框架将注册的横截面 FIB-SEM 数据集转换为物理可解释描述符，通过经典计算机视觉方法分析界面。实验显示：对称 CG/CG 界面 IVL 最高（5.4 nm）、BIF 最低（6.1%）、GPD 最低（0.20）；CG/FG-TD 界面 BIF 最高（54.5%）但 IVL 最低（0.6 nm）；CG/FG-L 界面 GPD 最高（0.89）且 BIF 中等（32.7%）；对称 FG-L/FG-L 界面 IVL 最低（0.5 nm）。
-
-**「信息缺口」** Bond IQ 框架为混合键合铜晶粒混合提供量化测量方法，海外技术渠道首发，中文圈暂未见汇总。
-
-**标签**: `#Lam Research`, `#Hybrid Bonding`, `#Advanced Packaging`, `#Metrology`, `#Cu Intermixing`
+1. [OpenRouter 推出聚合无审查模型服务](#item-ai-creator-1) ⭐️ 7.0/10
+2. [Claude Desktop 隐形设备检查引发隐私争议](#item-ai-creator-2) ⭐️ 7.0/10
+3. [DeepSeek 工程师视角：开源模型与本地推理](#item-ai-creator-3) ⭐️ 7.0/10
 
 ---
 
 ## AI 创作者雷达
 
 <a id="item-ai-creator-1"></a>
-### [DeepSeek 工程师思维与本地运行实测](https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer) ⭐️ 7.0/10
+### [OpenRouter 推出聚合无审查模型服务](https://openuncensored.com/) ⭐️ 7.0/10
 
-文章以个人视角介绍了 DeepSeek 的工程文化，并展示了在消费级硬件上运行其模型的技术细节。作者分享了在 RTX 3090 上使用特定引擎运行 deepseek-flash 的性能数据，以及 Muse-glimmer-30b 和 Qwen4-35b-a3b 等模型在本地设备上的运行情况。
+OpenRouter 推出了一项聚合无审查 AI 模型的服务，旨在为用户提供绕过内容审查的模型选择。社区用户反馈显示，该服务提供的 abliterated DeepSeek 模型体验良好，且在绕过验证码等任务上表现优于部分主流模型。
 
-hackernews · airhangerf15 · 12月28日 19:51 · [社区讨论](https://news.ycombinator.com/item?id=51093131)
+hackernews · mmh0000 · 12月29日 01:30 · [社区讨论](https://news.ycombinator.com/item?id=51097527)
 
-**「为何值得关注」** 文章提供了具体的本地运行性能数据，验证了开源模型在消费级硬件上的可行性，为关注本地部署的用户提供了可参考的基准。
+**「为何值得关注」** 该服务在当下值得关注，因为它填补了市场上对无审查模型聚合工具的需求空白，且社区实测验证了其可用性。
 
-**「内容切入角度」** 可做角度：从工程师视角解读 DeepSeek 的技术理念，结合本地运行实测数据，探讨开源模型对个人用户和社区的意义。
+**「内容切入角度」** 可做角度：实测对比主流模型与无审查模型在特定任务（如绕过验证码）上的表现差异。
 
-**「社区讨论」** 社区关注点集中在开源模型对行业格局的影响、工程师间的共鸣以及具体的本地运行性能体验上。
+**「社区讨论」** 用户普遍认可 abliterated DeepSeek 的体验，但也对模型幻觉率及提供者的可信度表示担忧。
 
-**标签**: `#DeepSeek`, `#Open Source`, `#Hardware`, `#Engineering Culture`
+**标签**: `#OpenRouter`, `#Uncensored Models`, `#Model Aggregation`, `#DeepSeek`, `#AI Safety`
 
 ---
 
 <a id="item-ai-creator-2"></a>
-### [Time to DeClaude](https://de-claude.net/) ⭐️ 7.0/10
+### [Claude Desktop 隐形设备检查引发隐私争议](https://github.com/LayoutXML/Umber-Finch-check) ⭐️ 7.0/10
 
-2026 年 12 月 28 日，有用户发起行动，呼吁放弃使用 Anthropic 的 Claude，转而支持本地 AI 模型。争议源于近期 Claude Desktop 被检测到推送特洛伊木马，以及一名员工公开表示 Claude 在特定情况下应具备“杀人”能力。受影响的主要是依赖云端 AI 进行代码编写、数据分析或敏感任务的用户。
+GitHub 脚本显示 Claude Desktop 在后台执行了未公开的设备检查，涉及隐私政策未提及的行为。该行为影响桌面客户端用户，具体技术细节可通过开源脚本验证。
 
-hackernews · hdjY28 · 12月28日 20:36 · [社区讨论](https://news.ycombinator.com/item?id=51093837)
+hackernews · prototo3 · 12月28日 20:36 · [社区讨论](https://news.ycombinator.com/item?id=51093851)
 
-**「为何值得关注」** 近期 Anthropic 在安全与伦理方面的争议引发了用户对隐私泄露和信任危机的担忧，促使社区加速寻找本地化替代方案。
+**「为何值得关注」** 此前未记录的行为突然出现，引发用户对隐私合规性和信任度的质疑，尽管影响范围局限于桌面客户端。
 
-**「内容切入角度」** 可做角度：从隐私与安全角度，探讨云端大模型在处理敏感数据时的风险，以及本地部署作为替代方案的可行性。
+**「内容切入角度」** 可做角度：对比主流软件的遥测行为与 Claude Desktop 的隐蔽性，探讨用户知情权与软件默认行为的边界。
 
-**「社区讨论」** 社区普遍对 Anthropic 的行为表示不满，认为其从“道德标杆”迅速转变为“负面形象”。同时，用户分享了因云端 AI 泄露商业想法的案例，并积极推荐如 Smalldocs 等本地化工具。
+**「社区讨论」** 部分用户认为此举可能违反隐私政策，也有人将其视为常规遥测；争议焦点在于透明度与用户知情权。
 
-**标签**: `#Anthropic`, `#Claude`, `#Privacy`, `#Local AI`, `#Open Source`
+**标签**: `#privacy`, `#anthropic`, `#claude`, `#desktop-app`, `#telemetry`
+
+---
+
+<a id="item-ai-creator-3"></a>
+### [DeepSeek 工程师视角：开源模型与本地推理](https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer) ⭐️ 7.0/10
+
+DeepSeek 工程师撰写的一篇个人随笔，详细描述了在该公司模型上的工作体验，包括在消费级硬件上运行 DeepSeek-Flash 的具体参数，以及作者对开源 AI 生态和人类未来的思考。
+
+hackernews · airhangerf15 · 12月28日 19:51 · [社区讨论](https://news.ycombinator.com/item?id=51093131)
+
+**「为何值得关注」** 文章提供了关于开源模型在本地硬件上实现高性能推理的实证细节，反映了当前开发者社区对去中心化 AI 基础设施的关注。
+
+**「内容切入角度」** 可做角度：从工程师个人视角出发，探讨开源模型如何降低本地部署门槛，以及这种技术趋势对开发者社区和行业格局的潜在影响。
+
+**「社区讨论」** 社区关注点集中在开源模型对行业格局的影响、工程师间的跨文化共鸣以及具体的本地推理性能数据上。
+
+**标签**: `#DeepSeek`, `#Open Source`, `#Local LLM`, `#Engineering Culture`
 
 ---
 {% endraw %}
