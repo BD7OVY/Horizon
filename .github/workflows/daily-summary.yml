@@ -41,7 +41,7 @@ jobs:
         env:
           # 在仓库 Settings → Secrets → Actions 里加 ZHIPU_API_KEY（智谱永久免费模型）
           ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
-        run: uv run horizon --hours 24
+        run: uv run horizon --hours 72
 
       - name: Set current date as environment variable
         run: echo "DATE=$(date +'%Y-%m-%d')" >> $GITHUB_ENV
