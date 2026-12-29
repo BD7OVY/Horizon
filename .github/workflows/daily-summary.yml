@@ -30,9 +30,12 @@ jobs:
       - name: Install dependencies
         run: uv sync
 
-      # 用我们改好的 AI 3 源配置覆盖默认配置
+      # 用我们改好的多主题配置覆盖默认配置；自定义 Profile 放在 custom_profiles/，
+      # 运行时复制进 profiles/，避免改变仓库默认 profiles/ 目录而触发上游 CI 测试
       - name: Prepare GitHub Actions config
-        run: cp data/config.github.json data/config.json
+        run: |
+          cp data/config.github.json data/config.json
+          cp -r custom_profiles/* profiles/
 
       - name: Run Horizon
         env:
@@ -73,7 +76,7 @@ jobs:
               raise SystemExit("No Chinese summary generated.")
           text = open(posts[-1], encoding="utf-8").read()
           text = re.sub(r"^---\n.*?\n---\n", "", text, flags=re.S).strip()
-          title = next((l.strip("# ").strip() for l in text.splitlines() if l.startswith("#")), "Horizon 每日 AI 速递")
+          title = next((l.strip("# ").strip() for l in text.splitlines() if l.startswith("#")), "Horizon 每日资讯速递")
 
           payload = {
               "spt": spt,
