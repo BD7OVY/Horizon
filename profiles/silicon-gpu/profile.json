@@ -1,0 +1,18 @@
+{
+  "id": "silicon-gpu",
+  "name": "Silicon & GPU Radar",
+  "display_names": {
+    "zh": "芯片与算力雷达"
+  },
+  "match": "match.md",
+  "analysis": "analysis.md",
+  "enrichment": {
+    "prompt": "enrichment.md",
+    "blocks": [
+      {"id": "summary", "type": "section", "tools": [], "primary": true},
+      {"id": "technical_details", "type": "section", "tools": [], "optional": true},
+      {"id": "info_gap", "type": "section", "tools": [], "optional": true},
+      {"id": "community_discussion", "type": "section", "tools": [], "optional": true}
+    ]
+  }
+}

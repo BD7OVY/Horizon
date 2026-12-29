@@ -1,0 +1,18 @@
+{
+  "id": "space-flight",
+  "name": "Spaceflight & Deep Space Radar",
+  "display_names": {
+    "zh": "航天与深空雷达"
+  },
+  "match": "match.md",
+  "analysis": "analysis.md",
+  "enrichment": {
+    "prompt": "enrichment.md",
+    "blocks": [
+      {"id": "summary", "type": "section", "tools": [], "primary": true},
+      {"id": "schedule", "type": "section", "tools": [], "optional": true},
+      {"id": "why_it_matters", "type": "section", "tools": [], "optional": true},
+      {"id": "info_gap", "type": "section", "tools": [], "optional": true}
+    ]
+  }
+}

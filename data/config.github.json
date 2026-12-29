@@ -12,10 +12,7 @@
     "temperature": 0.3,
     "max_tokens": 8192,
     "throttle_sec": 1,
-    "languages": [
-      "zh",
-      "en"
-    ],
+    "languages": ["zh"],
     "analysis_concurrency": 5,
     "enrichment_concurrency": 5
   },
@@ -23,17 +20,17 @@
     "profiles_dir": "profiles",
     "default_profile": "ai-creator",
     "profile_settings": {
-      "ai-creator": {
-        "threshold": 7.0,
-        "topic_dedup": true
-      }
+      "ai-creator": {"threshold": 7.0, "topic_dedup": true},
+      "ham-radio": {"threshold": 7.0, "topic_dedup": true},
+      "space-flight": {"threshold": 7.0, "topic_dedup": true},
+      "silicon-gpu": {"threshold": 7.0, "topic_dedup": true}
     }
   },
   "sources": {
     "hackernews": {
       "enabled": true,
-      "fetch_top_stories": 40,
-      "min_score": 80,
+      "fetch_top_stories": 30,
+      "min_score": 100,
       "profile": "ai-creator"
     },
     "rss": [
@@ -43,6 +40,111 @@
         "enabled": true,
         "category": "ai-tools",
         "profile": "ai-creator"
+      },
+      {
+        "name": "ARRL",
+        "url": "https://www.arrl.org/arrl.rss",
+        "enabled": true,
+        "category": "ham-association",
+        "profile": "ham-radio"
+      },
+      {
+        "name": "AMSAT",
+        "url": "https://www.amsat.org/feed/",
+        "enabled": true,
+        "category": "ham-satellite",
+        "profile": "ham-radio"
+      },
+      {
+        "name": "AMSAT-UK",
+        "url": "https://amsat-uk.org/feed/",
+        "enabled": true,
+        "category": "ham-satellite",
+        "profile": "ham-radio"
+      },
+      {
+        "name": "RSGB",
+        "url": "https://rsgb.org/main/feed/",
+        "enabled": true,
+        "category": "ham-association",
+        "profile": "ham-radio"
+      },
+      {
+        "name": "IARU",
+        "url": "https://www.iaru.org/feed/",
+        "enabled": true,
+        "category": "ham-association",
+        "profile": "ham-radio"
+      },
+      {
+        "name": "NASA",
+        "url": "https://www.nasa.gov/feed/",
+        "enabled": true,
+        "category": "space-agency",
+        "profile": "space-flight"
+      },
+      {
+        "name": "Spaceflight Now",
+        "url": "https://spaceflightnow.com/feed/",
+        "enabled": true,
+        "category": "launch-schedule",
+        "profile": "space-flight"
+      },
+      {
+        "name": "SpaceNews",
+        "url": "https://spacenews.com/feed/",
+        "enabled": true,
+        "category": "space-news",
+        "profile": "space-flight"
+      },
+      {
+        "name": "ESA Space Science",
+        "url": "https://www.esa.int/rssfeed/Our_Activities/Space_Science",
+        "enabled": true,
+        "category": "space-agency",
+        "profile": "space-flight"
+      },
+      {
+        "name": "Universe Today",
+        "url": "https://www.universetoday.com/feed/",
+        "enabled": true,
+        "category": "deep-space",
+        "profile": "space-flight"
+      },
+      {
+        "name": "NVIDIA CUDA Blog",
+        "url": "https://developer.nvidia.com/blog/tag/cuda/feed/",
+        "enabled": true,
+        "category": "cuda",
+        "profile": "silicon-gpu"
+      },
+      {
+        "name": "SemiAnalysis",
+        "url": "https://semianalysis.com/feed/",
+        "enabled": true,
+        "category": "semiconductor",
+        "profile": "silicon-gpu"
+      },
+      {
+        "name": "SemiEngineering",
+        "url": "https://semiengineering.com/feed/",
+        "enabled": true,
+        "category": "semiconductor",
+        "profile": "silicon-gpu"
+      },
+      {
+        "name": "ServeTheHome",
+        "url": "https://www.servethehome.com/feed/",
+        "enabled": true,
+        "category": "ai-hardware",
+        "profile": "silicon-gpu"
+      },
+      {
+        "name": "Tom's Hardware",
+        "url": "https://www.tomshardware.com/feeds/all",
+        "enabled": true,
+        "category": "ai-hardware",
+        "profile": "silicon-gpu"
       }
     ],
     "google_news": {
@@ -51,19 +153,49 @@
       "language": "en",
       "country": "US",
       "ceid": null,
-      "max_results": 50,
+      "max_results": 30,
       "category": "ai-news",
       "profile": "ai-creator"
+    },
+    "gdelt": {
+      "enabled": true,
+      "query": "(amateur radio OR \"ham radio\" OR SSTV OR \"space station\" OR \"rocket launch\" OR spaceflight OR semiconductor OR \"GPU\" OR \"CUDA\")",
+      "max_records": 30,
+      "language": "english",
+      "category": "global-wire",
+      "profile": ["ham-radio", "space-flight", "silicon-gpu"]
+    },
+    "reddit": {
+      "enabled": true,
+      "fetch_comments": 3,
+      "subreddits": [
+        {"subreddit": "amateurradio", "sort": "new", "fetch_limit": 10, "min_score": 5, "category": "ham-forum", "profile": "ham-radio"},
+        {"subreddit": "SSTV", "sort": "new", "fetch_limit": 10, "min_score": 2, "category": "ham-forum", "profile": "ham-radio"},
+        {"subreddit": "space", "sort": "hot", "fetch_limit": 10, "min_score": 20, "category": "space-forum", "profile": "space-flight"},
+        {"subreddit": "SpaceX", "sort": "hot", "fetch_limit": 10, "min_score": 20, "category": "space-forum", "profile": "space-flight"},
+        {"subreddit": "hardware", "sort": "hot", "fetch_limit": 10, "min_score": 20, "category": "silicon-forum", "profile": "silicon-gpu"},
+        {"subreddit": "nvidia", "sort": "hot", "fetch_limit": 10, "min_score": 10, "category": "silicon-forum", "profile": "silicon-gpu"}
+      ],
+      "users": []
+    },
+    "bluesky": {
+      "enabled": true,
+      "api_base": "https://public.api.bsky.app",
+      "keywords": [
+        {"query": "ham radio", "enabled": true, "fetch_limit": 15, "min_likes": 2, "lang": "en", "sort": "latest", "profile": "ham-radio"},
+        {"query": "SSTV", "enabled": true, "fetch_limit": 15, "min_likes": 2, "lang": "en", "sort": "latest", "profile": "ham-radio"},
+        {"query": "rocket launch", "enabled": true, "fetch_limit": 15, "min_likes": 3, "lang": "en", "sort": "latest", "profile": "space-flight"},
+        {"query": "CUDA", "enabled": true, "fetch_limit": 15, "min_likes": 3, "lang": "en", "sort": "latest", "profile": "silicon-gpu"}
+      ],
+      "users": []
     }
   },
   "collection": {
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 12,
-    "profile_order": [
-      "ai-creator"
-    ],
+    "max_items": 20,
+    "profile_order": ["ham-radio", "space-flight", "silicon-gpu", "ai-creator"],
     "category_groups": {},
     "default_group": "other",
     "default_group_limit": 3
