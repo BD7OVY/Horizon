@@ -36,7 +36,7 @@ jobs:
 
       - name: Run Horizon
         env:
-          # 只需在仓库 Settings → Secrets → Actions 里加这一条
+          # 在仓库 Settings → Secrets → Actions 里加 DOUBAO_API_KEY
           DOUBAO_API_KEY: ${{ secrets.DOUBAO_API_KEY }}
         run: uv run horizon --hours 24
 
@@ -52,3 +52,44 @@ jobs:
           commit_message: "📝 Daily Summary: ${{ env.DATE }}"
           publish_branch: gh-pages
           enable_jekyll: true
+
+      # 用 WxPusher 极简推送把当天中文简报发到手机/电脑 App
+      # 在 Settings → Secrets → Actions 里加 WXPUSHER_SPT 后生效；没填则自动跳过
+      - name: Push to WxPusher
+        env:
+          WXPUSHER_SPT: ${{ secrets.WXPUSHER_SPT }}
+          PAGES_URL: https://bd7ovy.github.io/Horizon/
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, re, urllib.request
+
+          spt = os.environ.get("WXPUSHER_SPT", "").strip()
+          if not spt:
+              print("WXPUSHER_SPT not set, skip push.")
+              raise SystemExit(0)
+
+          posts = sorted(glob.glob("docs/_posts/*-summary-zh.md"))
+          if not posts:
+              raise SystemExit("No Chinese summary generated.")
+          text = open(posts[-1], encoding="utf-8").read()
+          text = re.sub(r"^---\n.*?\n---\n", "", text, flags=re.S).strip()
+          title = next((l.strip("# ").strip() for l in text.splitlines() if l.startswith("#")), "Horizon 每日 AI 速递")
+
+          payload = {
+              "spt": spt,
+              "content": text[:9000],
+              "summary": title[:80],
+              "contentType": 3,
+              "url": os.environ["PAGES_URL"],
+          }
+          req = urllib.request.Request(
+              "https://wxpusher.zjiecode.com/api/send/message/simple-push",
+              data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+          )
+          with urllib.request.urlopen(req, timeout=30) as r:
+              res = json.load(r)
+          print("WxPusher response:", res)
+          if res.get("code") != 1000:
+              raise SystemExit("WxPusher send failed.")
+          PY
