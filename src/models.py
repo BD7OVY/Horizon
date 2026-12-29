@@ -16,7 +16,11 @@ class SourceType(str, Enum):
     REDDIT = "reddit"
     TELEGRAM = "telegram"
     TWITTER = "twitter"
+    BLUESKY = "bluesky"
+    MASTODON = "mastodon"
     OPENBB = "openbb"
+    # Retired: OSS Insight shut down on 2026-12-04. Kept so previously stored
+    # items with source_type="ossinsight" still deserialize.
     OSSINSIGHT = "ossinsight"
     GDELT = "gdelt"
     GOOGLE_NEWS = "google_news"
@@ -37,13 +41,25 @@ SOURCE_REGISTRY = {
     SourceType.REDDIT.value: SourceDefinition("reddit", item_fields=("subreddits", "users")),
     SourceType.TELEGRAM.value: SourceDefinition("telegram", item_fields=("channels",)),
     SourceType.TWITTER.value: SourceDefinition("twitter", item_fields=("users", "keywords")),
+    SourceType.BLUESKY.value: SourceDefinition("bluesky", item_fields=("users", "keywords")),
+    SourceType.MASTODON.value: SourceDefinition("mastodon", item_fields=("accounts", "hashtags")),
     SourceType.OPENBB.value: SourceDefinition("openbb", item_fields=("watchlists",)),
-    SourceType.OSSINSIGHT.value: SourceDefinition("ossinsight"),
     SourceType.GDELT.value: SourceDefinition("gdelt"),
     SourceType.GOOGLE_NEWS.value: SourceDefinition("google_news"),
 }
 
+# Source types that no longer have a working scraper and are excluded from
+# SOURCE_REGISTRY. Their config sections are still accepted but ignored.
+RETIRED_SOURCE_TYPES = frozenset({SourceType.OSSINSIGHT.value})
+
 ProfileRoute = Optional[Union[str, List[str]]]
+
+
+def profile_route_key(profile: ProfileRoute) -> str | tuple[str, ...]:
+    """Keep distinct editorial routes separate when deduplicating items."""
+    if isinstance(profile, list):
+        return tuple(name.strip() for name in profile)
+    return (profile or "auto").strip() or "auto"
 
 
 class ClassificationResult(BaseModel):
@@ -100,6 +116,18 @@ class ProcessingResult(BaseModel):
     artifacts: Dict[str, ContentArtifact] = Field(default_factory=dict)
 
 
+class Comment(BaseModel):
+    """A community comment attached to a content item."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    text: str
+    author: Optional[str] = None
+    score: Optional[int] = None
+    replies: Optional[int] = None
+    source_type: Optional[SourceType] = None
+
+
 class ContentItem(BaseModel):
     """Unified content item model from any source."""
 
@@ -110,6 +138,7 @@ class ContentItem(BaseModel):
     title: str
     url: HttpUrl
     content: Optional[str] = None
+    comments: List[Comment] = Field(default_factory=list)
     author: Optional[str] = None
     published_at: datetime
     fetched_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
@@ -130,7 +159,9 @@ class AIProvider(str, Enum):
     DOUBAO = "doubao"
     MINIMAX = "minimax"
     DEEPSEEK = "deepseek"
+    ATLASCLOUD = "atlascloud"
     OLLAMA = "ollama"
+    LITELLM = "litellm"
 
 
 # Provider-specific defaults used by setup and provider-chain expansion.
@@ -141,7 +172,7 @@ AI_PROVIDER_DEFAULTS = {
         "base_url": None,
     },
     AIProvider.OPENAI: {
-        "model": "gpt-4",
+        "model": "gpt-5.6-sol",
         "api_key_env": "OPENAI_API_KEY",
         "base_url": None,
     },
@@ -163,7 +194,7 @@ AI_PROVIDER_DEFAULTS = {
         "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
     },
     AIProvider.GEMINI: {
-        "model": "gemini-1.5-flash",
+        "model": "gemini-3.6-flash",
         "api_key_env": "GOOGLE_API_KEY",
         "base_url": None,
     },
@@ -182,30 +213,38 @@ AI_PROVIDER_DEFAULTS = {
         "api_key_env": "DEEPSEEK_API_KEY",
         "base_url": "https://api.deepseek.com",
     },
+    AIProvider.ATLASCLOUD: {
+        "model": "deepseek-ai/deepseek-v4-flash",
+        "api_key_env": "ATLASCLOUD_API_KEY",
+        "base_url": "https://api.atlascloud.ai/v1",
+    },
     AIProvider.OLLAMA: {
         "model": "llama3.1",
         "api_key_env": "",
         "base_url": "http://localhost:11434/v1",
     },
+    # The model string picks the upstream (anthropic/..., bedrock/..., vertex_ai/...).
+    # Without a base_url LiteLLM calls the provider directly with its own env
+    # vars; with one, requests go through a LiteLLM proxy.
+    AIProvider.LITELLM: {
+        "model": "openai/gpt-4.1-mini",
+        "api_key_env": "LITELLM_API_KEY",
+        "base_url": None,
+    },
 }
 
 
-class AIConfig(BaseModel):
-    """AI client configuration."""
+class AIModelConfig(BaseModel):
+    """Connection and request options for one model."""
+
+    model_config = ConfigDict(extra="forbid")
 
     provider: AIProvider
-    provider_chain: Optional[str] = None
     model: str
     base_url: Optional[str] = None
     api_key_env: str
     chatgpt_account: Optional[str] = None
     extra_body: Optional[Dict[str, Any]] = None
-    temperature: float = 0.3
-    max_tokens: int = 4096
-    throttle_sec: float = 0.0
-    analysis_concurrency: int = 1
-    enrichment_concurrency: int = 1
-    languages: List[str] = Field(default_factory=lambda: ["en"])
     # Azure OpenAI specific; required when provider == AZURE
     azure_endpoint_env: Optional[str] = None
     api_version: Optional[str] = None
@@ -220,9 +259,6 @@ class AIConfig(BaseModel):
 
     @model_validator(mode="after")
     def validate_chatgpt_settings(self) -> "AIConfig":
-        chain = [name.strip() for name in (self.provider_chain or "").split(",")]
-        if "openai-chatgpt" in chain and self.provider != AIProvider.OPENAI_CHATGPT:
-            raise ValueError("ChatGPT in provider_chain requires ai.provider=openai-chatgpt and its account-specific model")
         if self.provider == AIProvider.OPENAI_CHATGPT:
             if not self.model.strip():
                 raise ValueError("Choose a ChatGPT model using horizon-chatgpt models")
@@ -233,6 +269,15 @@ class AIConfig(BaseModel):
             if self.api_key_env:
                 raise ValueError("openai-chatgpt uses OAuth; leave api_key_env empty")
         return self
+
+
+class AISettings(BaseModel):
+    temperature: float = 0.3
+    max_tokens: int = 4096
+    throttle_sec: float = 0.0
+    analysis_concurrency: int = 1
+    enrichment_concurrency: int = 1
+    languages: List[str] = Field(default_factory=lambda: ["en"])
 
     @field_validator("languages")
     @classmethod
@@ -248,23 +293,71 @@ class AIConfig(BaseModel):
         return languages
 
 
+class AIConfig(AISettings, AIModelConfig):
+    """Single model, optionally with the legacy provider chain."""
+
+    model_config = ConfigDict(extra="ignore")
+    provider_chain: Optional[str] = None
+
+    @model_validator(mode="after")
+    def validate_chatgpt_chain(self):
+        chain = [name.strip() for name in (self.provider_chain or "").split(",")]
+        if "openai-chatgpt" in chain and self.provider != AIProvider.OPENAI_CHATGPT:
+            raise ValueError("ChatGPT in provider_chain requires ai.provider=openai-chatgpt and its account-specific model")
+        return self
+
+
+class AIModelList(AISettings):
+    """Ordered alternatives sharing the same generation settings."""
+
+    model_config = ConfigDict(extra="forbid")
+    models: List[AIModelConfig] = Field(min_length=1)
+
+    @field_validator("models")
+    @classmethod
+    def validate_models(cls, models: List[AIModelConfig]) -> List[AIModelConfig]:
+        if any(not entry.model.strip() for entry in models):
+            raise ValueError("Each ai.models entry needs a non-empty model name")
+        return models
+
+    def client_configs(self) -> List[AIConfig]:
+        shared = self.model_dump(exclude={"models"})
+        return [AIConfig(**shared, **entry.model_dump()) for entry in self.models]
+
+
+def configured_models(ai: AIConfig | AIModelList) -> List[AIModelConfig]:
+    return ai.models if isinstance(ai, AIModelList) else [ai]
+
+
 class GitHubSourceConfig(BaseModel):
     """GitHub source configuration."""
 
-    type: str  # "user_events", "repo_releases", etc.
+    type: str  # "user_events", "repo_releases", "trending", etc.
     username: Optional[str] = None
     owner: Optional[str] = None
     repo: Optional[str] = None
+    since: Optional[str] = None  # trending chart: "daily" (default), "weekly", "monthly"
+    language: Optional[str] = None  # trending: programming language filter
+    spoken_language: Optional[str] = None  # trending: mapped to spoken_language_code
     enabled: bool = True
     category: Optional[str] = None
     profile: ProfileRoute = None
+
+    def trending_filters(self) -> tuple[str, str, str]:
+        """Return the effective chart filters for both fetching and deduplication."""
+        period = (self.since or "").strip().lower()
+        if period not in {"daily", "weekly", "monthly"}:
+            period = "daily"
+        language = (self.language or "").strip().lower().replace(" ", "-")
+        spoken = (self.spoken_language or "").strip().lower()
+        return period, language, spoken
 
 
 class HackerNewsConfig(BaseModel):
     """Hacker News configuration."""
 
     enabled: bool = True
-    fetch_top_stories: int = 30
+    fetch_top_stories: int = Field(default=30, ge=0)
     min_score: int = 100
     category: Optional[str] = None
     profile: ProfileRoute = None
@@ -362,7 +455,7 @@ class TelegramChannelConfig(BaseModel):
 
     channel: str  # channel username, e.g. "zaihuapd"
     enabled: bool = True
-    fetch_limit: int = 20
+    fetch_limit: int = Field(default=20, gt=0)
     category: Optional[str] = None
     profile: ProfileRoute = None
 
@@ -372,6 +465,152 @@ class TelegramConfig(BaseModel):
 
     enabled: bool = True
     channels: List[TelegramChannelConfig] = Field(default_factory=list)
+
+
+class BlueskyUserConfig(BaseModel):
+    """Configuration for monitoring a Bluesky account's public posts."""
+
+    handle: str
+    enabled: bool = True
+    fetch_limit: int = 30
+    min_likes: int = 0
+    exclude_replies: bool = True
+    exclude_reposts: bool = True
+    profile: ProfileRoute = None
+
+    @field_validator("handle")
+    @classmethod
+    def normalize_handle(cls, value: str) -> str:
+        return value.strip().lstrip("@")
+
+
+class BlueskyKeywordConfig(BaseModel):
+    """Configuration for a Bluesky public post search query."""
+
+    query: str
+    enabled: bool = True
+    fetch_limit: int = 30
+    min_likes: int = 0
+    lang: Optional[str] = None
+    sort: Literal["latest", "top"] = "latest"
+    profile: ProfileRoute = None
+
+
+class BlueskyConfig(BaseModel):
+    """Bluesky public AppView source configuration.
+
+    Uses the unauthenticated ATProto AppView HTTP API, so no session or
+    app password is required. Author feeds and keyword searches are
+    independent targets, deduplicated by AT URI within each profile route.
+    """
+
+    enabled: bool = False
+    api_base: str = "https://public.api.bsky.app"
+    users: List[BlueskyUserConfig] = Field(default_factory=list)
+    keywords: List[BlueskyKeywordConfig] = Field(default_factory=list)
+    profile: ProfileRoute = None
+
+
+_MASTODON_LABEL = r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
+_MASTODON_HOST = re.compile(rf"^{_MASTODON_LABEL}(?:\.{_MASTODON_LABEL})*$")
+
+
+def normalize_mastodon_instance(value: str) -> str:
+    """Strip a URL scheme and slashes; keep a hostname, optionally with a port."""
+    host = re.sub(r"^https?://", "", value.strip(), flags=re.IGNORECASE).strip().strip("/")
+    if not host or any(char in host for char in "/?#@ "):
+        raise ValueError("invalid Mastodon instance hostname")
+    hostname, separator, port = host.rstrip(".").partition(":")
+    hostname = hostname.rstrip(".").lower()
+    if not hostname or len(hostname) > 253 or not _MASTODON_HOST.fullmatch(hostname):
+        raise ValueError("invalid Mastodon instance hostname")
+    if not separator:
+        return hostname
+    if not port.isdigit() or not 1 <= int(port) <= 65535:
+        raise ValueError("invalid Mastodon instance hostname")
+    return f"{hostname}:{int(port)}"
+
+
+class MastodonTargetConfig(BaseModel):
+    """Filters shared by Mastodon accounts and hashtags."""
+
+    instance: Optional[str] = None
+    fetch_limit: int = Field(default=40, ge=1, le=40)
+    min_favourites: int = Field(default=0, ge=0)
+    exclude_replies: bool = True
+    language: Optional[str] = None
+    category: Optional[str] = None
+    profile: ProfileRoute = None
+    enabled: bool = True
+
+    @field_validator("instance")
+    @classmethod
+    def normalize_instance(cls, value: Optional[str]) -> Optional[str]:
+        if value is None:
+            return None
+        return normalize_mastodon_instance(value)
+
+
+class MastodonAccountConfig(MastodonTargetConfig):
+    """Configuration for monitoring a public Mastodon account."""
+
+    acct: str
+    exclude_reblogs: bool = True
+
+    @field_validator("acct")
+    @classmethod
+    def normalize_acct(cls, value: str) -> str:
+        return value.strip().lstrip("@")
+
+    @model_validator(mode="after")
+    def split_embedded_instance(self) -> "MastodonAccountConfig":
+        if "@" not in self.acct:
+            return self
+        username, embedded = self.acct.rsplit("@", 1)
+        self.acct = username.replace("@", "").strip()
+        if not self.acct or not embedded.strip():
+            return self
+        host = normalize_mastodon_instance(embedded)
+        if self.instance is None:
+            self.instance = host
+        elif self.instance != host:
+            # The selected instance knows this remote account only by its full address.
+            self.acct = f"{self.acct}@{host}"
+        return self
+
+    def resolve(self, default_instance: str) -> tuple[str, str]:
+        return self.acct, self.instance or default_instance
+
+
+class MastodonHashtagConfig(MastodonTargetConfig):
+    """Configuration for monitoring a public Mastodon hashtag timeline."""
+
+    tag: str
+    local: bool = False
+
+    @field_validator("tag")
+    @classmethod
+    def normalize_tag(cls, value: str) -> str:
+        return value.strip().lstrip("#")
+
+
+class MastodonConfig(BaseModel):
+    """Mastodon public API source configuration.
+
+    Uses the unauthenticated Mastodon REST API, so no login or app token is
+    required. Account feeds and hashtag timelines are independent targets,
+    deduplicated by status ID within each profile route.
+    """
+
+    enabled: bool = False
+    default_instance: str = "mastodon.social"
+    accounts: List[MastodonAccountConfig] = Field(default_factory=list)
+    hashtags: List[MastodonHashtagConfig] = Field(default_factory=list)
+
+    @field_validator("default_instance")
+    @classmethod
+    def normalize_default_instance(cls, value: str) -> str:
+        return normalize_mastodon_instance(value)
 
 
 class TwitterConfig(BaseModel):
@@ -385,7 +624,7 @@ class TwitterConfig(BaseModel):
     """
 
     enabled: bool = True
-    mode: str = "apify"  # "apify" or "playwright"
+    mode: Literal["apify", "playwright"] = "apify"
     users: List[str] = Field(default_factory=list)
     keywords: List[str] = Field(default_factory=list)
     fetch_limit: int = 10
@@ -438,14 +677,12 @@ class OpenBBConfig(BaseModel):
 
 
 class OSSInsightConfig(BaseModel):
-    """OSS Insight trending repos source configuration.
+    """Deprecated OSS Insight source configuration.
 
-    Pulls top star-gain repositories from the OSS Insight public API and
-    emits them as ContentItems. Optional `keywords` filter limits results
-    to repos whose description, repo name, or collection names contain at
-    least one of the listed substrings (case-insensitive). Leave
-    `keywords` empty to ingest everything trending in the configured
-    languages.
+    OSS Insight shut down on 2026-12-04 and api.ossinsight.io now returns
+    410 Gone. This model is kept only so existing configs containing a
+    `sources.ossinsight` section still load; the section is ignored and a
+    warning is printed when `enabled` is true.
     """
 
     enabled: bool = False
@@ -508,10 +745,37 @@ class SourcesConfig(BaseModel):
     reddit: RedditConfig = Field(default_factory=RedditConfig)
     telegram: TelegramConfig = Field(default_factory=TelegramConfig)
     twitter: Optional[TwitterConfig] = None
+    bluesky: BlueskyConfig = Field(default_factory=BlueskyConfig)
+    mastodon: MastodonConfig = Field(default_factory=MastodonConfig)
     openbb: Optional[OpenBBConfig] = None
     ossinsight: OSSInsightConfig = Field(default_factory=OSSInsightConfig)
     gdelt: Optional[GDELTConfig] = None
     google_news: Optional[GoogleNewsConfig] = None
+
+    def enabled_target_counts(self) -> dict[str, int]:
+        """Count configured targets, not empty source sections or fetched stories."""
+        counts = {}
+        for name, definition in SOURCE_REGISTRY.items():
+            source = getattr(self, definition.config_field)
+            if definition.config_is_list:
+                count = sum(item.enabled for item in source)
+            elif source is None or not source.enabled:
+                continue
+            elif isinstance(source, TwitterConfig):
+                count = sum(bool(value.strip()) for value in (*source.users, *source.keywords))
+            elif isinstance(source, OpenBBConfig):
+                count = sum(w.enabled and bool(w.symbols) for w in source.watchlists)
+            elif isinstance(source, (GDELTConfig, GoogleNewsConfig)):
+                count = int(bool(source.query.strip()))
+            elif definition.item_fields:
+                count = sum(
+                    item.enabled for field in definition.item_fields for item in getattr(source, field)
+                )
+            else:
+                count = 1
+            if count:
+                counts[name] = count
+        return counts
 
 
 class WebhookConfig(BaseModel):
@@ -526,13 +790,16 @@ class WebhookConfig(BaseModel):
     headers: Optional[str] = None  # Custom headers, "Key: Value" per line
     delivery: Literal["summary", "summary_and_items"] = "summary"
     overview_position: Literal["first", "last"] = "first"
-    platform: Literal["generic", "feishu", "lark", "dingtalk", "slack", "discord"] = "generic"
+    platform: Literal["generic", "feishu", "lark", "dingtalk", "slack", "discord", "wecom"] = "generic"
     layout: Literal["markdown", "collapsible"] = "markdown"
     fallback_layout: Literal["markdown", "collapsible"] = (
         "markdown"  # Layout to use when the requested layout is unsupported
     )
     languages: Optional[List[str]] = (
         None  # Optional language filter for webhook delivery; defaults to all AI languages
+    )
+    published_url: Optional[str] = (
+        None  # Optional published digest URL template; #{date}, #{language} placeholders
     )
     enabled: bool = False
 
@@ -643,7 +910,8 @@ class Config(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    ai: AIConfig
+    ai: AIConfig | AIModelList
+
     sources: SourcesConfig
     collection: CollectionConfig = Field(default_factory=CollectionConfig)
     digest: DigestConfig = Field(default_factory=DigestConfig)
@@ -653,3 +921,12 @@ class Config(BaseModel):
     email: Optional[EmailConfig] = None
     webhook: Optional[WebhookConfig] = None
     wechat: Optional[WeChatConfig] = None
+
+    @field_validator("ai", mode="before")
+    @classmethod
+    def parse_ai(cls, value: Any) -> Any:
+        # Do not let the permissive legacy parser silently discard a model list.
+        if isinstance(value, dict):
+            schema = AIModelList if "models" in value else AIConfig
+            return schema.model_validate(value)
+        return value

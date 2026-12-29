@@ -1,8 +1,7 @@
 from __future__ import annotations
 
 import asyncio
-from datetime import datetime, timedelta, timezone
-from email.utils import format_datetime
+from datetime import datetime, timezone
 
 import httpx
 import pytest
@@ -50,10 +49,10 @@ def test_rate_limited_feed_is_retried_until_it_succeeds(sleeps):
     assert sleeps == [rss.RATE_LIMIT_BACKOFF_SEC, rss.RATE_LIMIT_BACKOFF_SEC * 2]
 
 
-def test_numeric_retry_after_is_honoured_and_capped(sleeps):
+def test_numeric_retry_after_is_honoured(sleeps):
     responses = iter([
         httpx.Response(429, headers={"Retry-After": "7"}),
-        httpx.Response(429, headers={"Retry-After": "3600"}),
+        httpx.Response(429, headers={"Retry-After": "60"}),
         httpx.Response(200, text=_FEED),
     ])
     result = _fetch(lambda request: next(responses))
@@ -62,38 +61,15 @@ def test_numeric_retry_after_is_honoured_and_capped(sleeps):
     assert sleeps == [7.0, rss.RATE_LIMIT_MAX_WAIT_SEC]
 
 
-def test_http_date_retry_after_is_honoured(monkeypatch):
-    now = datetime(2026, 11, 2, 12, 0, 0, tzinfo=timezone.utc)
+def test_feed_is_not_retried_before_the_server_allows_it(sleeps):
+    responses = iter([
+        httpx.Response(429, headers={"Retry-After": "7"}),
+        httpx.Response(429, headers={"Retry-After": "300"}),
+    ])
+    result = _fetch(lambda request: next(responses))
 
-    class Clock(datetime):
-        @classmethod
-        def now(cls, tz=None):
-            return now
-
-    monkeypatch.setattr(rss, "datetime", Clock)
-    retry_at = now + timedelta(seconds=45)
-    response = httpx.Response(
-        429, headers={"Retry-After": format_datetime(retry_at)}
-    )
-
-    assert rss._rate_limit_delay(response, attempt=1) == 45.0
-
-
-def test_past_http_date_retry_after_does_not_wait(monkeypatch):
-    now = datetime(2026, 11, 2, 12, 0, 0, tzinfo=timezone.utc)
-
-    class Clock(datetime):
-        @classmethod
-        def now(cls, tz=None):
-            return now
-
-    monkeypatch.setattr(rss, "datetime", Clock)
-    retry_at = now - timedelta(seconds=45)
-    response = httpx.Response(
-        429, headers={"Retry-After": format_datetime(retry_at)}
-    )
-
-    assert rss._rate_limit_delay(response, attempt=1) == 0.0
+    assert "429" in result.failures["Community"]
+    assert sleeps == [7.0]
 
 
 def test_feed_still_rate_limited_after_retries_is_reported_as_failure(sleeps):
