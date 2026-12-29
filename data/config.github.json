@@ -62,14 +62,5 @@
     "category_groups": {},
     "default_group": "other",
     "default_group_limit": 3
-  },
-  "email": {
-    "enabled": false
-  },
-  "webhook": {
-    "enabled": false
-  },
-  "wechat": {
-    "enabled": false
   }
 }
