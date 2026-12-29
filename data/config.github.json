@@ -21,16 +21,16 @@
     "default_profile": "ai-creator",
     "profile_settings": {
       "ai-creator": {"threshold": 7.0, "topic_dedup": true},
-      "ham-radio": {"threshold": 6.0, "topic_dedup": true},
-      "space-flight": {"threshold": 6.0, "topic_dedup": true},
-      "silicon-gpu": {"threshold": 6.5, "topic_dedup": true}
+      "ham-radio": {"threshold": 4.5, "topic_dedup": true},
+      "space-flight": {"threshold": 4.5, "topic_dedup": true},
+      "silicon-gpu": {"threshold": 4.5, "topic_dedup": true}
     }
   },
   "sources": {
     "hackernews": {
       "enabled": true,
-      "fetch_top_stories": 20,
-      "min_score": 150,
+      "fetch_top_stories": 12,
+      "min_score": 200,
       "profile": "ai-creator"
     },
     "rss": [
@@ -123,21 +123,27 @@
       "enabled": true,
       "api_base": "https://public.api.bsky.app",
       "keywords": [
-        {"query": "ham radio", "enabled": true, "fetch_limit": 8, "min_likes": 5, "lang": "en", "sort": "latest", "profile": "ham-radio"},
-        {"query": "SSTV", "enabled": true, "fetch_limit": 8, "min_likes": 5, "lang": "en", "sort": "latest", "profile": "ham-radio"},
-        {"query": "rocket launch", "enabled": true, "fetch_limit": 8, "min_likes": 5, "lang": "en", "sort": "latest", "profile": "space-flight"},
-        {"query": "CUDA", "enabled": true, "fetch_limit": 8, "min_likes": 5, "lang": "en", "sort": "latest", "profile": "silicon-gpu"}
+        {"query": "ham radio", "enabled": true, "fetch_limit": 12, "min_likes": 2, "lang": "en", "sort": "latest", "profile": "ham-radio"},
+        {"query": "SSTV", "enabled": true, "fetch_limit": 12, "min_likes": 2, "lang": "en", "sort": "latest", "profile": "ham-radio"},
+        {"query": "rocket launch", "enabled": true, "fetch_limit": 12, "min_likes": 2, "lang": "en", "sort": "latest", "profile": "space-flight"},
+        {"query": "CUDA", "enabled": true, "fetch_limit": 12, "min_likes": 2, "lang": "en", "sort": "latest", "profile": "silicon-gpu"}
       ],
       "users": []
     }
   },
   "collection": {
-    "time_window_hours": 24
+    "time_window_hours": 72
   },
   "digest": {
-    "max_items": 16,
+    "max_items": 12,
     "profile_order": ["ham-radio", "space-flight", "silicon-gpu", "ai-creator"],
-    "category_groups": {},
+    "group_by": "profile",
+    "category_groups": {
+      "ham": {"name": "业余无线电雷达", "limit": 3, "categories": ["ham-radio"]},
+      "space": {"name": "航天与深空雷达", "limit": 3, "categories": ["space-flight"]},
+      "silicon": {"name": "芯片与算力雷达", "limit": 3, "categories": ["silicon-gpu"]},
+      "ai": {"name": "AI 创作者雷达", "limit": 3, "categories": ["ai-creator"]}
+    },
     "default_group": "other",
     "default_group_limit": 3
   }
