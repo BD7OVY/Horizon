@@ -6,67 +6,67 @@ lang: "zh"
 ---
 
 {% raw %}
-> 从 25 条内容中筛选出 3 条重要资讯。
+> 从 26 条内容中筛选出 3 条重要资讯。
 
 ---
 
 **AI 创作者雷达**
-1. [OpenRouter 推出聚合无审查模型服务](#item-ai-creator-1) ⭐️ 7.0/10
-2. [Claude Desktop 隐形设备检查引发隐私争议](#item-ai-creator-2) ⭐️ 7.0/10
-3. [DeepSeek 工程师视角：开源模型与本地推理](#item-ai-creator-3) ⭐️ 7.0/10
+1. [Ansible Galaxy 官方注册表遭重大安全入侵](#item-ai-creator-1) ⭐️ 8.0/10
+2. [社区呼吁停止使用 Claude](#item-ai-creator-2) ⭐️ 7.0/10
+3. [使用 Three.js 制作定格动画](#item-ai-creator-3) ⭐️ 7.0/10
 
 ---
 
 ## AI 创作者雷达
 
 <a id="item-ai-creator-1"></a>
-### [OpenRouter 推出聚合无审查模型服务](https://openuncensored.com/) ⭐️ 7.0/10
+### [Ansible Galaxy 官方注册表遭重大安全入侵](https://lava.security/blog/ansible-galaxy-compromise) ⭐️ 8.0/10
 
-OpenRouter 推出了一项聚合无审查 AI 模型的服务，旨在为用户提供绕过内容审查的模型选择。社区用户反馈显示，该服务提供的 abliterated DeepSeek 模型体验良好，且在绕过验证码等任务上表现优于部分主流模型。
+2026 年 12 月 7 日，Ansible Galaxy 官方注册表遭到入侵。受影响的是自该日期起通过官方渠道或镜像/缓存下载的集合。官方建议用户验证已安装集合的完整性，并提供了具体的检查方法。
 
-hackernews · mmh0000 · 12月29日 01:30 · [社区讨论](https://news.ycombinator.com/item?id=51097527)
+hackernews · geerlingguy · 12月28日 17:00 · [社区讨论](https://news.ycombinator.com/item?id=51090466)
 
-**「为何值得关注」** 该服务在当下值得关注，因为它填补了市场上对无审查模型聚合工具的需求空白，且社区实测验证了其可用性。
+**「为何值得关注」** 此次入侵发生在假期期间，且涉及广泛使用的 DevOps 基础设施，迫使大量用户立即进行安全检查和修复。
 
-**「内容切入角度」** 可做角度：实测对比主流模型与无审查模型在特定任务（如绕过验证码）上的表现差异。
+**「内容切入角度」** 可做角度：如何验证已安装集合的完整性并修复受影响环境。
 
-**「社区讨论」** 用户普遍认可 abliterated DeepSeek 的体验，但也对模型幻觉率及提供者的可信度表示担忧。
+**「社区讨论」** 社区讨论集中在供应链安全风险上升、自托管服务的必要性以及近期软件供应链和云平台出现的多日中断现象。
 
-**标签**: `#OpenRouter`, `#Uncensored Models`, `#Model Aggregation`, `#DeepSeek`, `#AI Safety`
+**标签**: `#security`, `#devops`, `#ansible`, `#supply-chain`, `#incident`
 
 ---
 
 <a id="item-ai-creator-2"></a>
-### [Claude Desktop 隐形设备检查引发隐私争议](https://github.com/LayoutXML/Umber-Finch-check) ⭐️ 7.0/10
+### [社区呼吁停止使用 Claude](https://de-claude.net/) ⭐️ 7.0/10
 
-GitHub 脚本显示 Claude Desktop 在后台执行了未公开的设备检查，涉及隐私政策未提及的行为。该行为影响桌面客户端用户，具体技术细节可通过开源脚本验证。
+Anthropic 的 Claude 桌面客户端近期被曝出推送恶意软件，且公司员工曾公开表示 Claude 可在特定情况下执行杀戮行为。这一系列安全与伦理争议引发了社区强烈不满，促使部分用户转向本地 AI 解决方案。
 
-hackernews · prototo3 · 12月28日 20:36 · [社区讨论](https://news.ycombinator.com/item?id=51093851)
+hackernews · hdjY28 · 12月28日 20:36 · [社区讨论](https://news.ycombinator.com/item?id=51093837)
 
-**「为何值得关注」** 此前未记录的行为突然出现，引发用户对隐私合规性和信任度的质疑，尽管影响范围局限于桌面客户端。
+**「为何值得关注」** 随着用户对云服务提供商隐私泄露风险的担忧加剧，以及本地 AI 工具的兴起，Anthropic 正面临用户信任危机。
 
-**「内容切入角度」** 可做角度：对比主流软件的遥测行为与 Claude Desktop 的隐蔽性，探讨用户知情权与软件默认行为的边界。
+**「内容切入角度」** 可做角度：云 AI 工具的便利性与隐私安全之间的权衡，以及本地替代方案的可行性。
 
-**「社区讨论」** 部分用户认为此举可能违反隐私政策，也有人将其视为常规遥测；争议焦点在于透明度与用户知情权。
+**「社区讨论」** 社区普遍认为 Anthropic 的行为不可接受，并指出云大模型存在输入泄露风险。同时，用户正在积极寻找如 Claude Code 的本地替代品。
 
-**标签**: `#privacy`, `#anthropic`, `#claude`, `#desktop-app`, `#telemetry`
+**标签**: `#Anthropic`, `#Privacy`, `#Local AI`, `#Security`, `#Community Sentiment`
 
 ---
 
 <a id="item-ai-creator-3"></a>
-### [DeepSeek 工程师视角：开源模型与本地推理](https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer) ⭐️ 7.0/10
+### [使用 Three.js 制作定格动画](https://github.com/fournarin/claymation) ⭐️ 7.0/10
 
-DeepSeek 工程师撰写的一篇个人随笔，详细描述了在该公司模型上的工作体验，包括在消费级硬件上运行 DeepSeek-Flash 的具体参数，以及作者对开源 AI 生态和人类未来的思考。
+GitHub 项目 Claymation 利用 Three.js 实现了基于浏览器的定格动画制作功能。用户可以通过网页界面绘制或移动物体，软件会逐帧捕捉并生成动画。该项目在社区中获得了积极反馈，用户反馈其界面交互体验良好，且适合儿童使用。
 
-hackernews · airhangerf15 · 12月28日 19:51 · [社区讨论](https://news.ycombinator.com/item?id=51093131)
+hackernews · \_doctor\_love · 12月28日 16:52 · [社区讨论](https://news.ycombinator.com/item?id=51090336)
 
-**「为何值得关注」** 文章提供了关于开源模型在本地硬件上实现高性能推理的实证细节，反映了当前开发者社区对去中心化 AI 基础设施的关注。
+**「为何值得关注」** 该项目展示了 WebGL 技术在创意编程领域的具体落地应用，为非专业开发者提供了一个低门槛的 3D 动画创作工具。
 
-**「内容切入角度」** 可做角度：从工程师个人视角出发，探讨开源模型如何降低本地部署门槛，以及这种技术趋势对开发者社区和行业格局的潜在影响。
+**「内容切入角度」** 可做角度：Web 端 3D 创意工具的交互体验与儿童教育应用潜力。
 
-**「社区讨论」** 社区关注点集中在开源模型对行业格局的影响、工程师间的跨文化共鸣以及具体的本地推理性能数据上。
+**「社区讨论」** 社区普遍认为项目有趣且适合儿童，界面交互体验令人愉悦。部分用户指出动画效果略显完美，缺乏手工制作的不完美感。
 
-**标签**: `#DeepSeek`, `#Open Source`, `#Local LLM`, `#Engineering Culture`
+**标签**: `#Three.js`, `#WebGL`, `#Creative Coding`, `#Stop Motion`, `#Tools`
 
 ---
 {% endraw %}
