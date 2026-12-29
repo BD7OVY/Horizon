@@ -21,9 +21,9 @@
     "default_profile": "ai-creator",
     "profile_settings": {
       "ai-creator": {"threshold": 7.0, "topic_dedup": true},
-      "ham-radio": {"threshold": 7.0, "topic_dedup": true},
-      "space-flight": {"threshold": 7.0, "topic_dedup": true},
-      "silicon-gpu": {"threshold": 7.0, "topic_dedup": true}
+      "ham-radio": {"threshold": 6.0, "topic_dedup": true},
+      "space-flight": {"threshold": 6.0, "topic_dedup": true},
+      "silicon-gpu": {"threshold": 6.5, "topic_dedup": true}
     }
   },
   "sources": {
@@ -135,7 +135,7 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 12,
+    "max_items": 16,
     "profile_order": ["ham-radio", "space-flight", "silicon-gpu", "ai-creator"],
     "category_groups": {},
     "default_group": "other",
