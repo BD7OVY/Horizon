@@ -1,0 +1,86 @@
+name: Daily WxPusher Digest
+
+on:
+  schedule:
+    # GitHub 定时任务用 UTC。00:00 UTC = 北京时间 08:00（避免凌晨推送打扰）
+    - cron: '0 0 * * *'
+  workflow_dispatch:      # 允许在 Actions 页面手动点一次测试
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout published digest (gh-pages)
+        uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+
+      # 优先标准推送（appToken + UID）：后台「消息管理 → 消息历史」可留记录
+      # 未配齐时回退极简推送（SPT）：能收到消息，但极简模式不支持后台历史
+      - name: Push to WxPusher
+        env:
+          WXPUSHER_APP_TOKEN: ${{ secrets.WXPUSHER_APP_TOKEN }}
+          WXPUSHER_UID: ${{ secrets.WXPUSHER_UID }}
+          WXPUSHER_SPT: ${{ secrets.WXPUSHER_SPT }}
+          PAGES_URL: https://bd7ovy.github.io/Horizon/
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, glob, json, os, re, urllib.request
+
+          app_token = os.environ.get("WXPUSHER_APP_TOKEN", "").strip()
+          uid = os.environ.get("WXPUSHER_UID", "").strip()
+          spt = os.environ.get("WXPUSHER_SPT", "").strip()
+
+          if not ((app_token and uid) or spt):
+              print("WxPusher secrets not set, skip push.")
+              raise SystemExit(0)
+
+          posts = sorted(glob.glob("_posts/*-summary-zh.md"))
+          if not posts:
+              raise SystemExit("No Chinese summary on gh-pages.")
+          latest = posts[-1]
+          m = re.search(r"(\d{4}-\d{2}-\d{2})-summary-zh\.md$", latest)
+          cutoff = dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=1)
+          if not m or dt.date.fromisoformat(m.group(1)) < cutoff:
+              print("Skip push: no fresh summary (latest =", latest, ").")
+              raise SystemExit(0)
+
+          text = open(latest, encoding="utf-8").read()
+          text = re.sub(r"^---\n.*?\n---\n", "", text, flags=re.S).strip()
+          title = next((l.strip("# ").strip() for l in text.splitlines() if l.startswith("#")), "Horizon 每日资讯速递")
+
+          body = {
+              "content": text[:9000],
+              "summary": title[:80],
+              "contentType": 3,
+              "url": os.environ["PAGES_URL"],
+          }
+          if app_token and uid:
+              mode = "standard (后台留历史)"
+              api = "https://wxpusher.zjiecode.com/api/send/message"
+              payload = {"appToken": app_token, "uids": [uid], **body}
+          else:
+              mode = "simple-push (极简模式，后台无历史)"
+              api = "https://wxpusher.zjiecode.com/api/send/message/simple-push"
+              payload = {"spt": spt, **body}
+
+          req = urllib.request.Request(
+              api,
+              data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+          )
+          with urllib.request.urlopen(req, timeout=30) as r:
+              res = json.load(r)
+          out = json.dumps(res, ensure_ascii=False)
+          for secret in (app_token, uid, spt):
+              if secret:
+                  out = out.replace(secret, "***")
+          print("Digest:", latest)
+          print("WxPusher mode:", mode)
+          print("WxPusher response:", out)
+          if res.get("code") != 1000:
+              raise SystemExit("WxPusher send failed.")
+          PY
