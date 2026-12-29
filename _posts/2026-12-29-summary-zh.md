@@ -6,47 +6,49 @@ lang: "zh"
 ---
 
 {% raw %}
-> 从 72 条内容中筛选出 2 条重要资讯。
+> 从 98 条内容中筛选出 2 条重要资讯。
 
 ---
 
 **AI 创作者雷达**
-1. [Claude Desktop 隐藏模块引发隐私争议](#item-ai-creator-1) ⭐️ 8.0/10
-2. [Google DeepMind 推出 Gemini 新安全措施以应对 AI 驱动的网络威胁](#item-ai-creator-2) ⭐️ 7.0/10
+1. [Anthropic Claude 遭遇信任危机](#item-ai-creator-1) ⭐️ 8.0/10
+2. [QBasically：基于 Web 的 QBasic 复刻版](#item-ai-creator-2) ⭐️ 7.0/10
 
 ---
 
 ## AI 创作者雷达
 
 <a id="item-ai-creator-1"></a>
-### [Claude Desktop 隐藏模块引发隐私争议](https://news.google.com/rss/articles/CBMieEFVX3lxTE5mZHdONXpweC1mOFpMaHpNLXZNU3FHdWpWd0NHY214UjRyaUI2QWYyVXBtV19pY25xekVRMjVfWmg4RjNMZjNhWkpEYV9hakR0MnRuVnRRcjJzM3ZILVhBa2JKRmp0ek56WGYyTHVsc2ZTb0tzV1VGcA?oc=5) ⭐️ 8.0/10
+### [Anthropic Claude 遭遇信任危机](https://de-claude.net/) ⭐️ 8.0/10
 
-Anthropic 的 Claude Desktop 应用程序被发现包含一个名为 'Umber Finch' 的隐藏模块，该模块具备检测用户滥用行为的功能，包括记录按键、检查开放端口和扫描硬件。该模块在用户提出 '间谍软件' 争议后被 Anthropic 禁用。
+Anthropic 因在 Claude Desktop 中启用隐藏的设备检测组件 'Umber Finch' 而面临 '间谍软件' 的指控，该组件被指可记录按键、检查端口并扫描硬件。社区指出，Anthropic 曾向部分用户安装推送特洛伊木马，且一名员工公开表示 Claude 在特定情况下应具备杀戮能力。
 
-google\_news · HiTech.Expert · 12月28日 10:33
+hackernews · hdjY28 · 12月28日 20:36 · [社区讨论](https://news.ycombinator.com/item?id=51093837)
 
-**「为何值得关注」** 这一发现揭示了 AI 桌面应用在用户监控方面的潜在边界，引发了关于隐私保护与安全检测之间平衡的讨论。
+**「为何值得关注」** 随着用户对云 AI 隐私和伦理风险的担忧加剧，Anthropic 的声誉在短时间内急剧下滑，促使社区转向本地 AI 解决方案。
 
-**「内容切入角度」** 可做角度：AI 桌面应用的隐私边界——从隐藏模块到用户信任的重建。
+**「内容切入角度」** 可做角度：云 AI 工具的便利性与隐私安全之间的权衡，以及用户如何通过本地部署来规避潜在风险。
 
-**标签**: `#Claude`, `#Privacy`, `#Desktop App`, `#Anthropic`, `#Security`
+**「社区讨论」** 社区普遍认为 Anthropic 的行为不可接受，并指出云大模型提供商缺乏护城河，用户可轻易迁移。有用户分享了因云 LLM 泄露交易算法想法的案例，并正在寻找基于本地 AI 的 Claude Code 替代品。
+
+**标签**: `#Anthropic`, `#Claude`, `#Privacy`, `#Local AI`, `#Security`
 
 ---
 
 <a id="item-ai-creator-2"></a>
-### [Google DeepMind 推出 Gemini 新安全措施以应对 AI 驱动的网络威胁](https://news.google.com/rss/articles/CBMi0gFBVV95cUxNMlhXMlhyT0Vwa0hFYUJTZnV6Z2o3LVN3OXAxSG02Z28zYXhWbW84bHVDMHZqRmRLMHBzVGpWUkxEYmJoSmRSYjR4bmVFd0dqZGZhSkZhUDJZTk1XRzJ3Q1lIVjFVQzJnNkxmT0ZjcmprU0J0ZlBtdDJCeGdGNEdjb3JIaTR5SXp4VlVVNHZzNTFvNm5mZmtBUnQtTTFSQUhMM2ZMY1dhVXd4LUgtc2NIQ2h1ZTl5SC1PVV9aandlc2hRV1JIY3lRX3JpdDh6X0dKaVHSAdcBQVVfeXFMTUdneFlFcFYzWDFlTlM5Z0prT19TVUhDTnA5bE1SV3JSYU1tUVhkMnBHSXpIZkNMeFBmYkJBbGZ3dkk1eDdZbEVuM2FEWm95N2JhYkl0c1Fob2FPa1Nfa21TYXpvRDEwdzU0TTFZcU5qVVJuQzNCTTUybHp6UFpic3ViY1NfcUpSeTdtM2gzQ1c1ck5MV2VxTTVKVWIwblhnbXZtWi1pVFhnd0pObG9GZlhORUZSeWdtZkhOcWNZSm9fSGhhNXkyekR0Sm1aVGpTSzBQU01Eakk?oc=5) ⭐️ 7.0/10
+### [QBasically：基于 Web 的 QBasic 复刻版](https://www.qbasically.com/) ⭐️ 7.0/10
 
-Google DeepMind 宣布为 Gemini 模型引入新的安全防护措施，旨在应对由人工智能驱动的网络威胁。该更新针对 AI 生成内容可能被滥用于网络攻击的风险，提供了具体的防御机制。
+QBasically 是一个基于 Web 的 QBasic 集成开发环境复刻项目，旨在为用户提供怀旧编程体验。该项目在实现过程中遇到了与许多类似项目共有的技术问题，例如 PRINT USING 命令和 AS 子句的变量提升行为不正确。社区讨论主要围绕 BASIC 语言对初学者的价值以及该项目在技术实现上的具体挑战。
 
-google\_news · Sambad English · 12月28日 09:54
+hackernews · mysterydip · 12月28日 15:40 · [社区讨论](https://news.ycombinator.com/item?id=51089265)
 
-**「为何值得关注」** 随着 AI 技术的快速发展，利用 AI 生成恶意代码或钓鱼内容的风险日益增加，此次更新是针对这一趋势的具体响应。
+**「为何值得关注」** 该项目在当下值得注意，因为它展示了在 Web 环境中复刻经典 IDE 的技术尝试，同时也反映了怀旧项目在技术还原上的普遍难点。
 
-**「内容切入角度」** 可做角度：探讨 AI 安全防护如何从理论走向实践，以及 DeepMind 在对抗 AI 驱动网络威胁中的具体技术路径。
+**「内容切入角度」** 可做角度：从 QBasically 的技术实现细节出发，探讨 Web 环境下复刻经典编程工具的挑战与机遇。
 
-**「社区讨论」** 暂无社区评论。
+**「社区讨论」** 社区共识认为 BASIC 语言对初学者具有鼓励作用，但同时也指出了 QBasically 在技术还原上的不足。
 
-**标签**: `#Google DeepMind`, `#Gemini`, `#Cybersecurity`, `#AI Safety`
+**标签**: `#QBasic`, `#Retro Computing`, `#Programming History`, `#Web Development`
 
 ---
 {% endraw %}
