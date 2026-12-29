@@ -6,67 +6,193 @@ lang: "zh"
 ---
 
 {% raw %}
-> 从 26 条内容中筛选出 3 条重要资讯。
+> 从 43 条内容中筛选出 10 条重要资讯。
 
 ---
 
+**业余无线电雷达**
+1. [AMSAT 周报：卫星应用更新与 OSCAR-7 周年纪念](#item-ham-radio-1) ⭐️ 7.0/10
+2. [ARISS 2026 年末提醒：2027 年下半年联络提案截止](#item-ham-radio-2) ⭐️ 6.0/10
+
+**航天与深空雷达**
+1. [国际空间站：宇航员更换故障氨冷泵模块，计划 12 月 30 日第三次出舱](#item-space-flight-1) ⭐️ 8.0/10
+2. [《阿尔忒弥斯协定》签署国增至 79 个](#item-space-flight-2) ⭐️ 5.0/10
+3. [NASA CSDA 计划：商业卫星数据评估与利用](#item-space-flight-3) ⭐️ 5.0/10
+
+**芯片与算力雷达**
+1. [UW-Madison 与 UC Davis 研究 Chiplet GPU LLM 服务优化](#item-silicon-gpu-1) ⭐️ 7.0/10
+2. [Lam Research Bond IQ 混合键合铜晶粒混合量化框架](#item-silicon-gpu-2) ⭐️ 7.0/10
+3. [UCLA 发布 CMACS 微架构感知缓存侧信道分析框架](#item-silicon-gpu-3) ⭐️ 7.0/10
+
 **AI 创作者雷达**
-1. [Ansible Galaxy 官方注册表遭重大安全入侵](#item-ai-creator-1) ⭐️ 8.0/10
-2. [社区呼吁停止使用 Claude](#item-ai-creator-2) ⭐️ 7.0/10
-3. [使用 Three.js 制作定格动画](#item-ai-creator-3) ⭐️ 7.0/10
+1. [Ansible 官方注册表遭入侵](#item-ai-creator-1) ⭐️ 8.0/10
+2. [DeepSeek 工程师的内心独白](#item-ai-creator-2) ⭐️ 7.0/10
+
+---
+
+## 业余无线电雷达
+
+<a id="item-ham-radio-1"></a>
+### [AMSAT 周报：卫星应用更新与 OSCAR-7 周年纪念](https://www.amsat.org/ans-361-amsat-news-service-weekly-bulletins/) ⭐️ 7.0/10
+
+AMSAT 周报涵盖卫星应用更新、OSCAR-7 周年纪念及 ARRL 关于 2390-2400 MHz 的监管咨询。
+
+rss · AMSAT · 12月27日 00:00
+
+**「行动信息」** 无具体操作安排。
+
+**「信息缺口」** 海外社区/协会首发，中文圈暂未见汇总。
+
+**「社区讨论」** 无社区评论。
+
+**标签**: `#AMSAT`, `#卫星应用`, `#OSCAR-7`, `#ARISS`, `#监管咨询`
+
+---
+
+<a id="item-ham-radio-2"></a>
+### [ARISS 2026 年末提醒：2027 年下半年联络提案截止](https://bsky.app/profile/arissintl.bsky.social/post/3n5lsaw47u224) ⭐️ 6.0/10
+
+ARISS 在 2026 年末提醒美国教育工作者，2027 年下半年的 ARISS 联络提案截止日期为 2026 年 12 月 31 日，同时呼吁支持者在年终捐赠中考虑 ARISS。
+
+bluesky · ARISS - Amateur Radio on the International Space Station · 12月26日 19:00
+
+**「行动信息」** 美国教育工作者需在 2026 年 12 月 31 日前提交 2027 年下半年的 ARISS 联络提案，详情请访问 ARISS.org。
+
+**标签**: `#ARISS`, `#Educators`, `#Proposal`, `#Year-end Giving`, `#2027`
+
+---
+
+## 航天与深空雷达
+
+<a id="item-space-flight-1"></a>
+### [国际空间站：宇航员更换故障氨冷泵模块，计划 12 月 30 日第三次出舱](https://spaceflightnow.com/2026/12/27/astronauts-install-spare-pump-third-spacewalk-on-tap-tuesday-to-wrap-up-repair/) ⭐️ 8.0/10
+
+国际空间站宇航员于 12 月 27 日成功更换了故障的 780 磅氨冷泵模块，并计划于 12 月 30 日进行第三次出舱以完成管线连接。
+
+rss · Spaceflight Now · 12月27日 21:16
+
+**「时间安排」** 12 月 27 日：第二次出舱，更换泵模块；12 月 30 日：第三次出舱，重新连接氨冷管线。
+
+**「任务意义」** 修复冷却回路 B 将恢复空间站对电子设备热量的正常排放能力，确保后续任务运行稳定。
+
+**标签**: `#国际空间站`, `#出舱活动`, `#ISS维修`, `#氨冷系统`, `#William Harwood`
+
+---
+
+<a id="item-space-flight-2"></a>
+### [《阿尔忒弥斯协定》签署国增至 79 个](https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/) ⭐️ 5.0/10
+
+2026 年 12 月，NASA 宣布《阿尔忒弥斯协定》签署国数量增至 79 个，标志着月球探索伙伴关系的显著增长。截至 2026 年底，约 40%的世界国家通过该协定与 NASA 合作，其中约三分之二为 1967 年《外层空间条约》缔约国。
+
+rss · NASA · 12月28日 20:58
+
+**「时间节点」** 2026 年 10 月 6 日，在土耳其安塔利亚举行的第 77 届国际宇航大会上召开了《阿尔忒弥斯协定》签署国首脑会议。
+
+**「意义」** 协定签署国数量的增加为未来月球基地建设和多国联合任务奠定了更广泛的合作基础，有助于提升月球轨道和表面的操作协调能力。
+
+**「信息缺口」** 海外首发，中文圈暂未见汇总。
+
+**标签**: `#Artemis Accords`, `#International Cooperation`, `#Lunar Exploration`, `#NASA`, `#Outer Space Treaty`
+
+---
+
+<a id="item-space-flight-3"></a>
+### [NASA CSDA 计划：商业卫星数据评估与利用](https://science.nasa.gov/science-research/earth-science/from-acquisition-to-applications-how-the-csda-program-evaluates-commercial-satellite-data/) ⭐️ 5.0/10
+
+NASA 商业卫星数据获取计划（CSDA）旨在通过严格评估和校准验证，为地球系统科学研究与应用提供高质量的商业卫星数据。该计划已与 23 家商业数据提供商签订合同，涵盖多光谱、高光谱、合成孔径雷达等多种数据类型，目前处于已排期执行阶段。
+
+rss · NASA · 12月28日 15:25
+
+**「时间节点」** CSDA 计划依据 2017-2027 年十年调查建议，要求商业数据提供商提交产品进行质量评估，以确保符合科学分析和业务应用的质量标准。
+
+**「重要意义」** CSDA 计划通过标准化、透明化的评估流程，建立了对商业数据的信任，支持研究人员以科学严谨的态度使用商业观测数据，加速科学发现并增强地球观测能力。
+
+**标签**: `#NASA`, `#CSDA`, `#Earth Observation`, `#Commercial Satellite Data`, `#Science`
+
+---
+
+## 芯片与算力雷达
+
+<a id="item-silicon-gpu-1"></a>
+### [UW-Madison 与 UC Davis 研究 Chiplet GPU LLM 服务优化](https://semiengineering.com/improving-llm-serving-performance-on-chiplet-based-gpus-uw-madison-uc-davis/) ⭐️ 7.0/10
+
+威斯康星大学麦迪逊分校与加州大学戴维斯分校联合发布技术论文，针对 Chiplet GPU 架构下的 LLM 服务性能瓶颈进行了系统性分析，并提出了基于物理数据路径的资源高效传输、硬件感知的队列放置与同步管理、以及拓扑感知的资源边界划分等三项设计指南。研究在搭载八块 MI300X 的服务器上，基于 vLLM 构建原型系统，在 30B 至 671B 参数的四个 LLM 上评估了去中心化的预填充-解码服务，实现了最高 5.08 倍吞吐量提升和 16.3 倍尾部延迟降低。
+
+rss · SemiEngineering · 12月28日 22:32
+
+**「技术细节」** 研究识别出 Chiplet GPU 在并发计算与通信下的四大架构根因：跨芯片同步、共享 I/O 竞争、物理链路不对称以及芯片级隔离不足。实验在八 GPU MI300X 服务器上运行，通过拓扑感知的资源划分和芯片级分区，在 vLLM 之上实现了去中心化的预填充-解码服务。
+
+**「信息缺口」** 该研究为海外学术机构首发，中文圈暂未见汇总。
+
+**标签**: `#LLM`, `#Chiplet GPU`, `#Architecture`, `#Performance Optimization`, `#Academic Research`
+
+---
+
+<a id="item-silicon-gpu-2"></a>
+### [Lam Research Bond IQ 混合键合铜晶粒混合量化框架](https://semiengineering.com/quantifying-copper-grain-intermixing-for-hybrid-bonding-using-image-based-metrology-lam-research/) ⭐️ 7.0/10
+
+Lam Research 发布技术论文，介绍 Bond IQ 自动化图像测量框架，用于量化混合键合中铜晶粒混合。该框架将截面 FIB-SEM 数据转换为物理可解释描述符，应用于三种铜微观结构（粗晶粒 CG、细晶粒锁定 FG-L、细晶粒热动态 FG-TD）的芯片级对键合，测试条件为 210°C 2 小时热压。当前状态为已发布。
+
+rss · SemiEngineering · 12月28日 22:22
+
+**「技术细节」** Bond IQ 提取三个耦合指标：桥接界面分数（BIF）、界面空洞负载（IVL）和归一化晶粒穿透深度（GPD）。测试结果显示，CG/CG 对称界面 IVL 最高（5.4 nm）且 BIF 最低（6.1%），CG/FG-TD BIF 最高（54.5%）但 IVL 最低（0.6 nm），CG/FG-L GPD 最高（0.89）且 BIF 为 32.7%。FG-L/FG-L 对称界面 IVL 最低（0.5 nm）。
+
+**「信息缺口」** 海外技术渠道首发，中文圈暂未见汇总。
+
+**标签**: `#Lam Research`, `#Hybrid Bonding`, `#Advanced Packaging`, `#Cu Grain Intermixing`, `#Metrology`
+
+---
+
+<a id="item-silicon-gpu-3"></a>
+### [UCLA 发布 CMACS 微架构感知缓存侧信道分析框架](https://semiengineering.com/detecting-cache-side-channel-leakage-through-microarchitectural-modeling-ucla/) ⭐️ 7.0/10
+
+加州大学洛杉矶分校（UCLA）研究人员发布了名为 CMACS 的微架构感知缓存侧信道分析框架，旨在解决现有静态与动态分析工具在准确性与可扩展性之间的权衡。该框架通过系统探索程序执行路径并与详细的可参数化微架构模型交互，以捕获细粒度的缓存行为。目前该研究处于论文预印本阶段。
+
+rss · SemiEngineering · 12月28日 22:16
+
+**「技术细节」** CMACS 框架结合了静态与动态分析的优势，通过可参数化的微架构模型精确模拟缓存层级行为，以检测软件与底层缓存交互中的信息泄露。论文编号为 arXiv:2612.38109，发布于 2026 年 12 月。
+
+**「信息缺口」** 海外技术渠道首发，中文圈暂未见汇总。
+
+**「社区讨论」** 目前暂无社区评论。
+
+**标签**: `#UCLA`, `#CMACS`, `#Cache Side-Channel`, `#Microarchitecture`, `#Security`
 
 ---
 
 ## AI 创作者雷达
 
 <a id="item-ai-creator-1"></a>
-### [Ansible Galaxy 官方注册表遭重大安全入侵](https://lava.security/blog/ansible-galaxy-compromise) ⭐️ 8.0/10
+### [Ansible 官方注册表遭入侵](https://lava.security/blog/ansible-galaxy-compromise) ⭐️ 8.0/10
 
-2026 年 12 月 7 日，Ansible Galaxy 官方注册表遭到入侵。受影响的是自该日期起通过官方渠道或镜像/缓存下载的集合。官方建议用户验证已安装集合的完整性，并提供了具体的检查方法。
+自 2026 年 12 月 7 日起，攻击者入侵了 Ansible 的官方注册表（Ansible Galaxy），并分发恶意集合。受影响范围包括直接从注册表、镜像或缓存下载集合的组织。用户被建议验证已安装包的完整性。
 
 hackernews · geerlingguy · 12月28日 17:00 · [社区讨论](https://news.ycombinator.com/item?id=51090466)
 
-**「为何值得关注」** 此次入侵发生在假期期间，且涉及广泛使用的 DevOps 基础设施，迫使大量用户立即进行安全检查和修复。
+**「为何值得关注」** 此次入侵发生在近期，且直接影响到广泛使用的自动化工具，促使社区迅速分享验证和补救措施。
 
-**「内容切入角度」** 可做角度：如何验证已安装集合的完整性并修复受影响环境。
+**「内容切入角度」** 可做角度：如何验证已安装的 Ansible 集合的来源与完整性。
 
-**「社区讨论」** 社区讨论集中在供应链安全风险上升、自托管服务的必要性以及近期软件供应链和云平台出现的多日中断现象。
+**「社区讨论」** 社区关注点集中在供应链安全风险上，并分享了验证已安装集合的具体方法。
 
-**标签**: `#security`, `#devops`, `#ansible`, `#supply-chain`, `#incident`
+**标签**: `#security`, `#ansible`, `#supply-chain`, `#malware`
 
 ---
 
 <a id="item-ai-creator-2"></a>
-### [社区呼吁停止使用 Claude](https://de-claude.net/) ⭐️ 7.0/10
+### [DeepSeek 工程师的内心独白](https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer) ⭐️ 7.0/10
 
-Anthropic 的 Claude 桌面客户端近期被曝出推送恶意软件，且公司员工曾公开表示 Claude 可在特定情况下执行杀戮行为。这一系列安全与伦理争议引发了社区强烈不满，促使部分用户转向本地 AI 解决方案。
+DeepSeek 工程师撰写了一篇反思性文章，探讨 AI 开源现状与行业“黄金时代”的错觉。文章从个人视角出发，分析了开源模型对行业格局的影响，并指出当前技术繁荣可能是一种虚幻的表象。
 
-hackernews · hdjY28 · 12月28日 20:36 · [社区讨论](https://news.ycombinator.com/item?id=51093837)
+hackernews · airhangerf15 · 12月28日 19:51 · [社区讨论](https://news.ycombinator.com/item?id=51093131)
 
-**「为何值得关注」** 随着用户对云服务提供商隐私泄露风险的担忧加剧，以及本地 AI 工具的兴起，Anthropic 正面临用户信任危机。
+**「为何值得关注」** 作为 DeepSeek 内部人士的视角，该文提供了不同于企业宣传的深度思考，有助于理解开源社区在 AI 发展中的真实处境与挑战。
 
-**「内容切入角度」** 可做角度：云 AI 工具的便利性与隐私安全之间的权衡，以及本地替代方案的可行性。
+**「内容切入角度」** 可做角度：从工程师视角解构“AI 黄金时代”的表象与内核，探讨开源模型如何重塑行业权力结构。
 
-**「社区讨论」** 社区普遍认为 Anthropic 的行为不可接受，并指出云大模型存在输入泄露风险。同时，用户正在积极寻找如 Claude Code 的本地替代品。
+**「社区讨论」** 读者普遍赞赏文章的真诚与视角，认为其与部分企业工程师的言论形成对比，同时也对开源模型普及后的行业影响表达了乐观预期。
 
-**标签**: `#Anthropic`, `#Privacy`, `#Local AI`, `#Security`, `#Community Sentiment`
-
----
-
-<a id="item-ai-creator-3"></a>
-### [使用 Three.js 制作定格动画](https://github.com/fournarin/claymation) ⭐️ 7.0/10
-
-GitHub 项目 Claymation 利用 Three.js 实现了基于浏览器的定格动画制作功能。用户可以通过网页界面绘制或移动物体，软件会逐帧捕捉并生成动画。该项目在社区中获得了积极反馈，用户反馈其界面交互体验良好，且适合儿童使用。
-
-hackernews · \_doctor\_love · 12月28日 16:52 · [社区讨论](https://news.ycombinator.com/item?id=51090336)
-
-**「为何值得关注」** 该项目展示了 WebGL 技术在创意编程领域的具体落地应用，为非专业开发者提供了一个低门槛的 3D 动画创作工具。
-
-**「内容切入角度」** 可做角度：Web 端 3D 创意工具的交互体验与儿童教育应用潜力。
-
-**「社区讨论」** 社区普遍认为项目有趣且适合儿童，界面交互体验令人愉悦。部分用户指出动画效果略显完美，缺乏手工制作的不完美感。
-
-**标签**: `#Three.js`, `#WebGL`, `#Creative Coding`, `#Stop Motion`, `#Tools`
+**标签**: `#DeepSeek`, `#Open Source`, `#AI Culture`, `#Engineering Perspective`
 
 ---
 {% endraw %}
