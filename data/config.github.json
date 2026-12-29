@@ -1,7 +1,7 @@
 {
   "ai": {
     "provider": "doubao",
-    "model": "doubao-pro-32k",
+    "model": "doubao-seed-2-1-lite-260915",
     "base_url": "https://ark.cn-beijing.volces.com/api/v3",
     "api_key_env": "DOUBAO_API_KEY",
     "temperature": 0.3,
