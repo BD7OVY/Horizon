@@ -6,7 +6,7 @@
 
 每天北京时间**凌晨约 04:00**（UTC 20:00，GitHub 队列偶有延迟）自动生成并发布，到**早晨 08:00** 再推送通知，避免凌晨打扰：
 
-1. 采集 24 小时内的海外 RSS + Bluesky 关键词帖子（约 25 条/天）
+1. 采集最近 **72 小时**内的海外 RSS + Bluesky 关键词帖子（约 40 条/天；垂直源多为周更，24 小时窗口抓不到东西）
 2. 智谱 **GLM-4.7-Flash**（永久免费）按 4 个 Profile 分别打分、生成中文卡片：
    - **业余无线电雷达** `ham-radio`：ARRL / AMSAT / AMSAT-UK / IARU / RSGB + Bluesky `ham radio`、`SSTV`
    - **航天与深空雷达** `space-flight`：NASA / Spaceflight Now / SpaceNews / ESA Space Science + Bluesky `rocket launch`
@@ -59,18 +59,18 @@
 - `ai.languages: ["zh"]`（只出中文，省一半摘要调用）
 - 采集量压到约 25 条/天，关掉 429 频发的 GDELT 与 Google News，HN 提高到 score ≥150
 
-实测单日约 25 条，分析成功率接近 100%，WxPusher 推送正常，运行约 7–9 分钟。
+实测 43 条采集、42 条分析成功（1 次 429），四栏配额下选出 10 条，运行约 18 分钟。
 
 ## 自定义 Profile 放在哪
 
 四个自定义 Profile 在仓库 `custom_profiles/` 下（各含 `profile.json`、`match.md`、`analysis.md`、`enrichment.md`），运行时由 workflow 复制进 `profiles/`。**不要直接放进 `profiles/`**——上游 CI 测试硬编码了内置 6 个 Profile 的顺序，放进去会让 CI 变红。
 
-调整筛选松紧：编辑 `data/config.github.json` 的 `processing.profile_settings`（当前 `ham-radio` / `space-flight` 为 6.0，`silicon-gpu` 6.5，`ai-creator` 7.0，越高越精）。
+调整筛选松紧：编辑 `data/config.github.json` 的 `processing.profile_settings`（当前三个垂直栏 4.5、`ai-creator` 7.0，越高越精）。另在 `digest` 里用 `group_by: "profile"` + `category_groups` 给四栏各设 `limit: 3`，AI 栏再热也只占 3 条，避免「入选清一色 AI」。
 
 ## 常用调整
 
 - 加 RSS 源：往 `sources.rss` 加 `{"name","url","category","profile"}`，Profile 填四个 ID 之一。
 - 加 Bluesky 关键词：往 `sources.bluesky.keywords` 加 `{"query","profile","min_likes"}`。
 - 改生成 / 博客同步 / 推送时间：生成在 `.github/workflows/daily-summary.yml`（UTC `'0 20 * * *'` = 北京时间 04:00），博客同步在 `BD7OVY/bd7ovy.github.io` 仓库的 `.github/workflows/horizon-blog-sync.yml`（UTC `'40 20 * * *'` = 04:40），推送在 `.github/workflows/daily-push.yml`（UTC `'0 0 * * *'` = 北京时间 08:00）。
-- 改每栏条数上限：`digest.max_items`（当前 16）。
+- 改每栏条数 / 总量上限：`digest.category_groups.*.limit`（当前各 3）、`digest.max_items`（当前 12）。
 - 想改回豆包：`ai` 块换成 `provider=doubao / model=doubao-seed-2-1-lite-260915 / base_url=https://ark.cn-beijing.volces.com/api/v3 / api_key_env=DOUBAO_API_KEY`，workflow 的 Secret 同步换成 `DOUBAO_API_KEY`，并添加对应 Secret。豆包按量后付费，新账号「安心体验模式」每模型送 50 万 token、用完自动停。
