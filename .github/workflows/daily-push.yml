@@ -2,8 +2,9 @@ name: Daily WxPusher Digest
 
 on:
   schedule:
-    # GitHub 定时任务用 UTC。00:00 UTC = 北京时间 08:00（避免凌晨推送打扰）
-    - cron: '0 0 * * *'
+    # 23:15 UTC = 北京时间次日 07:15，确保 8 点前收到
+    # 原来 00:00 UTC 是 GitHub 定时任务最拥堵的整点，实测排队延迟约 5 小时（下午 13 点才推）
+    - cron: '15 23 * * *'
   workflow_dispatch:      # 允许在 Actions 页面手动点一次测试
 
 jobs:
