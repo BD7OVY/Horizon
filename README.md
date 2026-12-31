@@ -4,7 +4,7 @@
 
 ## 现在怎么用
 
-每天北京时间**凌晨约 04:00**（UTC 20:00，GitHub 队列偶有延迟）自动生成并发布，到**早晨 08:00** 再推送通知，避免凌晨打扰：
+每天北京时间**凌晨约 02:37** 自动生成并发布，**早晨 07:15** 推送通知，确保 8 点前收到、又不至于太早打扰：
 
 1. 采集最近 **72 小时**内的海外 RSS + Bluesky 关键词帖子（约 40 条/天；垂直源多为周更，24 小时窗口抓不到东西）
 2. 智谱 **GLM-4.7-Flash**（永久免费）按 4 个 Profile 分别打分、生成中文卡片：
@@ -13,7 +13,7 @@
    - **芯片与算力雷达** `silicon-gpu`：NVIDIA CUDA Blog / SemiAnalysis / SemiEngineering + Bluesky `CUDA`
    - **AI 创作者雷达** `ai-creator`：Hacker News（top 20、score ≥150）+ Simon Willison
 3. 发布到 <https://bd7ovy.github.io/Horizon/>（历史全保留）；随后由 `bd7ovy.github.io` 仓库的 `horizon-blog-sync.yml` 同步到博客 <https://bd7ovy.github.io/blog/index.html>（按日期倒序排列）
-4. 北京时间早晨 08:00 由 `daily-push.yml` 把当天中文简报推送到 **WxPusher App**（手机/电脑实时收，附 Pages 链接），并在后台保留消息历史
+4. 北京时间早晨 07:15 由 `daily-push.yml` 把当天中文简报推送到 **WxPusher App**（手机/电脑实时收，附 Pages 链接），并在后台保留消息历史
 
 日常用法：**看 WxPusher 提醒，点链接或去 Pages 站看完整版**。卡片里若有「信息缺口」区块，表示来源为海外协会/技术渠道/社区首发，中文圈暂未见汇总——它只按来源与材料判断，不做联网核验，也不等于断言国内一定没人报道。
 
@@ -71,6 +71,6 @@
 
 - 加 RSS 源：往 `sources.rss` 加 `{"name","url","category","profile"}`，Profile 填四个 ID 之一。
 - 加 Bluesky 关键词：往 `sources.bluesky.keywords` 加 `{"query","profile","min_likes"}`。
-- 改生成 / 博客同步 / 推送时间：生成在 `.github/workflows/daily-summary.yml`（UTC `'0 20 * * *'` = 北京时间 04:00），博客同步在 `BD7OVY/bd7ovy.github.io` 仓库的 `.github/workflows/horizon-blog-sync.yml`（UTC `'40 20 * * *'` = 04:40），推送在 `.github/workflows/daily-push.yml`（UTC `'0 0 * * *'` = 北京时间 08:00）。
+- 改生成 / 博客同步 / 推送时间：生成在 `.github/workflows/daily-summary.yml`（UTC `'37 18 * * *'` = 北京时间 02:37），博客同步在 `BD7OVY/bd7ovy.github.io` 仓库的 `.github/workflows/horizon-blog-sync.yml`（UTC `'15 20 * * *'` = 04:15），推送在 `.github/workflows/daily-push.yml`（UTC `'15 23 * * *'` = 北京时间 07:15）。**三个都特意避开整点**：UTC 00:00 / 20:00 是 GitHub 定时任务最拥堵的时段，实测排队延迟约 5 小时（推送曾拖到下午 13 点）。
 - 改每栏条数 / 总量上限：`digest.category_groups.*.limit`（当前各 3）、`digest.max_items`（当前 12）。
 - 想改回豆包：`ai` 块换成 `provider=doubao / model=doubao-seed-2-1-lite-260915 / base_url=https://ark.cn-beijing.volces.com/api/v3 / api_key_env=DOUBAO_API_KEY`，workflow 的 Secret 同步换成 `DOUBAO_API_KEY`，并添加对应 Secret。豆包按量后付费，新账号「安心体验模式」每模型送 50 万 token、用完自动停。
